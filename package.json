@@ -1,0 +1,26 @@
+{
+  "name": "red-voluntaria",
+  "version": "1.0.0",
+  "description": "Plataforma web para publicar convocatorias de voluntariado e inscribirse. Node.js + MongoDB + HTML/CSS/JS.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "dev:memoria": "node scripts/dev-memoria.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "check": "node scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.3"
+  },
+  "license": "MIT"
+}

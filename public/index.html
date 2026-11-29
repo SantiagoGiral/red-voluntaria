@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Encuentra convocatorias de voluntariado en el Eje Cafetero e inscríbete en minutos.">
+  <title>Red Voluntaria</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/"><span class="marca__icono" aria-hidden="true">✦</span> Red Voluntaria</a>
+    <nav><a href="admin.html">Panel de organizaciones</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__texto">
+        <h1>Dona tu tiempo donde más se necesita</h1>
+        <p>Convocatorias de fundaciones y colectivos del Eje Cafetero. Elige una causa, inscríbete y listo.</p>
+      </div>
+      <dl class="cifras" id="cifras" aria-live="polite">
+        <div><dt>Convocatorias</dt><dd data-cifra="convocatorias">–</dd></div>
+        <div><dt>Voluntarios inscritos</dt><dd data-cifra="inscritos">–</dd></div>
+        <div><dt>Cupos ocupados</dt><dd data-cifra="ocupacion">–</dd></div>
+      </dl>
+    </section>
+
+    <form class="filtros" id="filtros" role="search">
+      <label class="filtros__busqueda">
+        <span class="sr-only">Buscar</span>
+        <input type="search" name="q" placeholder="Buscar: reforestación, programación, mascotas…" autocomplete="off">
+      </label>
+      <label>
+        <span class="sr-only">Ciudad</span>
+        <select name="ciudad"><option value="">Todas las ciudades</option></select>
+      </label>
+      <label>
+        <span class="sr-only">Categoría</span>
+        <select name="categoria"><option value="">Todas las causas</option></select>
+      </label>
+      <label>
+        <span class="sr-only">Modalidad</span>
+        <select name="modalidad">
+          <option value="">Presencial y remota</option>
+          <option value="presencial">Presencial</option>
+          <option value="remota">Remota</option>
+        </select>
+      </label>
+    </form>
+
+    <p class="resumen" id="resumen" aria-live="polite"></p>
+    <section class="grilla" id="grilla" aria-label="Convocatorias"></section>
+    <nav class="paginacion" id="paginacion" aria-label="Paginación"></nav>
+  </main>
+
+  <dialog id="dialogo" class="dialogo">
+    <form method="dialog" class="dialogo__cerrar"><button aria-label="Cerrar">×</button></form>
+    <h2 id="dialogo-titulo"></h2>
+    <p class="dialogo__meta" id="dialogo-meta"></p>
+    <p id="dialogo-descripcion"></p>
+    <form id="form-inscripcion" class="formulario" novalidate>
+      <label>Nombre completo <input name="nombre" required minlength="3" maxlength="100" autocomplete="name"></label>
+      <label>Correo electrónico <input name="email" type="email" required autocomplete="email"></label>
+      <label>Teléfono (opcional) <input name="telefono" type="tel" autocomplete="tel" pattern="[0-9+\s\-]{7,20}"></label>
+      <label>¿Por qué te interesa? (opcional) <textarea name="mensaje" rows="3" maxlength="500"></textarea></label>
+      <p class="alerta" id="alerta" role="alert" hidden></p>
+      <button class="boton" type="submit">Inscribirme</button>
+    </form>
+  </dialog>
+
+  <template id="tpl-tarjeta">
+    <article class="tarjeta">
+      <div class="tarjeta__cabecera">
+        <span class="etiqueta" data-campo="categoria"></span>
+        <span class="tarjeta__modalidad" data-campo="modalidad"></span>
+      </div>
+      <h3 data-campo="titulo"></h3>
+      <p class="tarjeta__org" data-campo="organizacion"></p>
+      <p class="tarjeta__meta"><span data-campo="ciudad"></span> · <time data-campo="fecha"></time></p>
+      <div class="barra-cupos" aria-hidden="true"><span></span></div>
+      <p class="tarjeta__cupos" data-campo="cupos"></p>
+      <button class="boton boton--secundario" type="button">Ver e inscribirme</button>
+    </article>
+  </template>
+
+  <footer class="pie">Proyecto académico · Node.js, MongoDB, HTML, CSS y JavaScript</footer>
+</body>
+</html>

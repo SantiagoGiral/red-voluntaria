@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel · Red Voluntaria</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/"><span class="marca__icono" aria-hidden="true">✦</span> Red Voluntaria</a>
+    <nav><a href="/">Ver sitio público</a></nav>
+  </header>
+
+  <main>
+    <h1>Panel de organizaciones</h1>
+
+    <form class="caja acceso" id="form-acceso">
+      <label for="clave">Clave de administrador</label>
+      <input id="clave" type="password" required autocomplete="current-password" placeholder="Escribe la clave">
+      <button class="boton" type="submit">Entrar</button>
+      <span class="acceso__estado" id="estado-acceso" role="status"></span>
+    </form>
+
+    <p class="alerta" id="alerta-admin" role="alert" hidden></p>
+
+    <div class="panel" id="panel" hidden>
+      <section class="caja">
+        <h2>Publicar convocatoria</h2>
+        <form id="form-convocatoria" class="formulario">
+          <label>Título <input name="titulo" required minlength="5" maxlength="120"></label>
+          <label>Organización <input name="organizacion" required minlength="2" maxlength="120"></label>
+          <label>Descripción <textarea name="descripcion" rows="4" required minlength="20" maxlength="2000"></textarea></label>
+          <div class="fila">
+            <label>Ciudad <input name="ciudad" required placeholder="Pereira"></label>
+            <label>Fecha <input name="fecha" type="date" required></label>
+          </div>
+          <div class="fila">
+            <label>Categoría
+              <select name="categoria" required>
+                <option value="educacion">Educación</option>
+                <option value="ambiente">Ambiente</option>
+                <option value="salud">Salud</option>
+                <option value="animales">Animales</option>
+                <option value="comunidad">Comunidad</option>
+                <option value="cultura">Cultura</option>
+              </select>
+            </label>
+            <label>Modalidad
+              <select name="modalidad" required>
+                <option value="presencial">Presencial</option>
+                <option value="remota">Remota</option>
+              </select>
+            </label>
+          </div>
+          <div class="fila">
+            <label>Cupos <input name="cupos" type="number" min="1" max="1000" value="10" required></label>
+            <label>Habilidades (separadas por coma) <input name="habilidades" placeholder="cocina, logística"></label>
+          </div>
+          <button class="boton" type="submit">Publicar</button>
+        </form>
+      </section>
+
+      <section class="caja">
+        <h2>Convocatorias publicadas</h2>
+        <ul class="lista-admin" id="lista-admin"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialogo dialogo--ancho" id="dialogo-inscritos" aria-labelledby="inscritos-titulo">
+    <form method="dialog" class="dialogo__cerrar"><button aria-label="Cerrar">×</button></form>
+    <h2 id="inscritos-titulo"></h2>
+    <p class="dialogo__meta" id="inscritos-meta"></p>
+    <div class="herramientas">
+      <input type="search" id="buscar-inscrito" placeholder="Buscar por nombre, correo o teléfono" autocomplete="off">
+      <button class="boton boton--secundario" type="button" id="descargar-csv">Descargar CSV</button>
+    </div>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr><th>#</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Motivo</th><th>Inscrito</th></tr>
+        </thead>
+        <tbody id="tabla-inscritos"></tbody>
+      </table>
+    </div>
+  </dialog>
+</body>
+</html>
